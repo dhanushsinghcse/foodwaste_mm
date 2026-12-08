@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FoodSaver</title>
+<style>
+:root{--g:#2e7d32;--bg:#f4f8f4;--card:#fff;--tx:#1b1b1b}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:var(--bg);color:var(--tx)}
+nav{background:var(--g);padding:14px 24px;display:flex;gap:20px;align-items:center}
+nav a{color:#fff;text-decoration:none;font-weight:600}nav b{color:#fff;font-size:20px;margin-right:auto}
+main{max-width:980px;margin:24px auto;padding:0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.card{background:var(--card);border-radius:12px;padding:16px;box-shadow:0 1px 4px #0002}
+.big{font-size:30px;font-weight:700;color:var(--g)}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+th,td{padding:10px;text-align:left;border-bottom:1px solid #eee;font-size:14px}th{background:#e8f5e9}
+input,select,button{padding:9px;border-radius:8px;border:1px solid #bbb;font-size:14px;width:100%;margin:4px 0 10px}
+button{background:var(--g);color:#fff;border:0;cursor:pointer;font-weight:600}button.alt{background:#8d6e63}
+td form{display:flex;gap:6px}td input,td button{margin:0;width:auto}
+.badge{padding:3px 9px;border-radius:99px;font-size:12px;color:#fff}
+.ok{background:#2e7d32}.soon{background:#f9a825}.urgent{background:#ef6c00}.expired{background:#c62828}
+.flash{padding:10px 14px;border-radius:8px;margin-bottom:12px}.flash.ok{background:#c8e6c9;color:#1b5e20}.flash.err{background:#ffcdd2;color:#b71c1c}
+</style></head><body>
+<nav><b>🥗 FoodSaver</b><a href="/">Dashboard</a><a href="/donate">Donate food</a><a href="/food">Find food</a></nav>
+<main>
+{% for cat,msg in get_flashed_messages(with_categories=true) %}<div class="flash {{cat}}">{{msg}}</div>{% endfor %}
+{% block content %}{% endblock %}
+</main></body></html>

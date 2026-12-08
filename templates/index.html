@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<h2>Impact dashboard</h2>
+<div class="grid">
+<div class="card"><div class="big">{{s.available}}</div>Available now</div>
+<div class="card"><div class="big">{{s.claimed}}</div>Donations claimed</div>
+<div class="card"><div class="big">{{s.kg_saved}} kg</div>Food rescued</div>
+<div class="card"><div class="big">~{{meals}}</div>Meals served</div>
+<div class="card"><div class="big">{{s.kg_composted}} kg</div>Composted</div>
+</div>
+<h3>⚠ Needs attention (expiring today / tomorrow / expired)</h3>
+{% if urgent %}<table><tr><th>Food</th><th>Donor</th><th>Qty (kg)</th><th>Expiry</th><th>Advice</th></tr>
+{% for r in urgent %}<tr><td>{{r.food}}</td><td>{{r.donor}}</td><td>{{r.quantity}}</td><td><span class="badge {{r.urgency}}">{{r.expiry}}</span></td><td>{{r.tip}}</td></tr>{% endfor %}</table>
+{% else %}<p>Nothing urgent 🎉</p>{% endif %}
+{% endblock %}

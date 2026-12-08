@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<h2>Donate surplus food</h2>
+<form class="card" method="post">
+<label>Your name / organisation</label><input name="donor" required>
+<label>Food item</label><input name="food" required placeholder="e.g. Veg biryani">
+<label>Category</label><select name="category">{% for c in cats %}<option>{{c}}</option>{% endfor %}</select>
+<label>Quantity (kg)</label><input name="quantity" type="number" step="0.1" min="0.1" required>
+<label>Pickup location</label><input name="location" required>
+<label>Use before (date)</label><input name="expiry" type="date" min="{{today}}" value="{{today}}" required>
+<button>List donation</button></form>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<h2>Food listings</h2>
+<form method="get" style="display:flex;gap:8px"><select name="category" onchange="this.form.submit()"><option value="">All categories</option>{% for c in cats %}<option {{'selected' if c==cat}}>{{c}}</option>{% endfor %}</select>
+<select name="status" onchange="this.form.submit()">{% for s in ['available','claimed','composted'] %}<option {{'selected' if s==status}}>{{s}}</option>{% endfor %}</select></form>
+<table><tr><th>Food</th><th>Donor / place</th><th>Kg</th><th>Expiry</th><th>Action</th></tr>
+{% for r in rows %}<tr><td><b>{{r.food}}</b><br><small>{{r.category}}</small></td><td>{{r.donor}}<br><small>{{r.location}}</small></td><td>{{r.quantity}}</td>
+<td><span class="badge {{r.urgency}}">{{r.expiry}}</span><br><small>{{r.tip}}</small></td>
+<td>{% if r.status=='available' %}
+{% if r.urgency!='expired' %}<form method="post" action="/claim/{{r.id}}"><input name="ngo" placeholder="NGO / volunteer" required><button>Claim</button></form>
+{% else %}<form method="post" action="/compost/{{r.id}}"><button class="alt">Send to compost</button></form>{% endif %}
+{% else %}{{r.status}}{% if r.claimed_by %} by {{r.claimed_by}}{% endif %}{% endif %}</td></tr>
+{% else %}<tr><td colspan="5">No items.</td></tr>{% endfor %}</table>
+{% endblock %}
